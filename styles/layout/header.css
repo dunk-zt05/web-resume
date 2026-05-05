@@ -12,9 +12,32 @@
   width: 100%;
   height: var(--header-height);
   line-height: var(--header-height);
-  background-color: var(--color-bg-card);
+  background-color: rgba(0, 40, 58, 0.35);
+  backdrop-filter: blur(10px);
   border-radius: 0% 0% var(--radius-md) var(--radius-md);
-  box-shadow: var(--shadow-nav);
+}
+
+/* 返回按钮 */
+.header-back {
+  position: absolute;
+  left: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.header-back svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* 顶栏标题 */
+.header .col > span {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 1px;
 }
 
 .header > div {
@@ -35,17 +58,6 @@
   opacity: 0.3;
 }
 
-.borderafter::after {
-  content: '';
-  position: absolute;
-  top: var(--header-height);
-  left: 0;
-  right: 0;
-  height: 8px;
-  background-color: var(--color-border);
-  border-radius: 0% 0% var(--radius-sm) var(--radius-sm);
-  opacity: 0.3;
-}
 
 /* ---- 汉堡菜单（移动端）---- */
 .min_menu {

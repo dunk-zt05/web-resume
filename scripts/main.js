@@ -49,8 +49,6 @@
         safeInit('CanvasBg', function() { if (App.CanvasBg) App.CanvasBg.init(); });
 
         // 第二阶段：组件模块
-        safeInit('Carousel',    function() { if (App.Carousel)    App.Carousel.init(); });
-        safeInit('VideoModal',  function() { if (App.VideoModal)  App.VideoModal.init(); });
         safeInit('MusicPlayer', function() { if (App.MusicPlayer) App.MusicPlayer.init(); });
 
         // 第三阶段：页面特有逻辑

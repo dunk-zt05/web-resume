@@ -17,13 +17,18 @@
 
 <body>
 
-    <!-- ============================================
-    组件1：音乐播放器
-    ============================================ -->
-    <div class="music-wrap" id="musicwrap">
-        <audio id="play1" controls>
-            <source src="../assets/media/music.mp3" type="audio/mpeg">
+    <!-- 音乐播放器 -->
+    <div class="music-player" id="musicPlayer">
+        <audio id="bgMusic" loop>
+            <source src="../assets/media/小半.aac" type="audio/aac">
         </audio>
+        <button class="music-btn" id="musicBtn" title="播放音乐">
+            <svg class="music-icon-note" viewBox="0 0 24 24" width="20" height="20">
+                <path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="2"/>
+                <circle cx="18" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="2"/>
+            </svg>
+        </button>
     </div>
 
     <!-- ============================================
@@ -40,23 +45,6 @@
     </div>
 
     <!-- ============================================
-    组件4：遮罩层（视频弹窗用）
-    ============================================ -->
-    <div class="zhezhao" id="zhezhao">
-        <span class="close" id="zhezhaoClose">
-            <svg t="1649229755294" class="icon" viewBox="0 0 1024 1024" version="1.1"
-                 xmlns="http://www.w3.org/2000/svg" p-id="4692" width="32" height="32">
-                <path d="M512 0C229.187368 0 0 229.187368 0 512 0 794.812632 229.187368 1024 512 1024 794.812632 1024 1024 794.812632 1024 512 1024 229.187368 794.812632 0 512 0ZM512 970.105263C259.368421 970.105263 53.894737 764.631579 53.894737 512 53.894737 259.368421 259.368421 53.894737 512 53.894737 764.631579 53.894737 970.105263 259.368421 970.105263 512 970.105263 764.631579 764.631579 970.105263 512 970.105263ZM550.130526 512 719.629474 342.366316C730.273684 331.856842 730.273684 314.88 719.629474 304.370526 709.12 293.726316 692.143158 293.726316 681.633684 304.370526L512 473.869474 342.366316 304.370526C331.856842 293.726316 314.88 293.726316 304.370526 304.370526 293.726316 314.88 293.726316 331.856842 304.370526 342.366316L473.869474 512 304.370526 681.633684C293.726316 692.143158 293.726316 709.12 304.370526 719.629474 309.625263 724.884211 316.496842 727.578947 323.368421 727.578947 330.24 727.578947 337.111579 724.884211 342.366316 719.629474L512 550.130526 681.633684 719.629474C686.888421 724.884211 693.76 727.578947 700.631579 727.578947 707.503158 727.578947 714.374737 724.884211 719.629474 719.629474 730.273684 709.12 730.273684 692.143158 719.629474 681.633684L550.130526 512Z" p-id="4693"></path>
-            </svg>
-        </span>
-        <div id="videoResume">
-            <video id="videoResumeC" controls name="media">
-                <source src="../assets/media/resume.mp4" type="video/mp4">
-            </video>
-        </div>
-    </div>
-
-    <!-- ============================================
     主页面容器
     ============================================ -->
     <div class="box">
@@ -67,8 +55,8 @@
         在纯静态项目中，这段 HTML 在每个页面中重复。
         实际项目中会用模板引擎（EJS/Pug）或前端框架来复用。
         ============================================ -->
-        <div class="header borderafter">
-            <a style="position:absolute;left:50px;" href="../index.html">
+        <div class="header">
+            <a class="header-back" href="../index.html">
                 <svg t="1649246285004" class="icon" viewBox="0 0 1024 1024" version="1.1"
                      xmlns="http://www.w3.org/2000/svg" p-id="3737" width="20" height="20">
                     <path d="M98 468.9l322.8-322.8v184.4C743.6 376.7 881.9 607.3 928 837.8 812.7 676.4 651.3 602.6 420.8 602.6v189.1L98 468.9z" p-id="3738" fill="#254665"></path>
@@ -118,7 +106,7 @@
                 <div class="co-left"></div>
                 <div class="co-right">
                     <span class="titleBox-tag">HI MY NEW FRIEND!</span>
-                    <h1>Hello<br>I`m WeiTingting</h1>
+                    <h1>Hello<br>I'm Vito</h1>
                     <a class="buttom nav-btn" href="#next-one">了解一下</a>
                 </div>
             </div>
@@ -139,37 +127,37 @@
                 <div class="me-card carbox borderbefore" id="mycard">
                     <div class="mecar-title">
                         <div class="me-image">
-                            <span class="status"><i>林里谜案</i></span>
-                            <img src="../assets/images/photos/avatar.jpg" alt="头像">
+                            <span class="status"><i>Vito起床啦</i></span>
+                            <img src="../assets/images/photos/公路-灰色连帽衫.png" alt="头像">
                         </div>
-                        <h3>wttAndroid的个人简历</h3>
+                        <h3>Vito的日记</h3>
                         <p class="me-hover">
-                            <span>其实，我的愿望是世界和平！</span>
+                            <span>中华人民共和国万岁！！！</span>
                         </p>
                     </div>
                     <div class="borderbotm"></div>
 
                     <div class="lianxi-list">
-                        <a title="wx:w1457321681">
+                        <a title="VX:Passerby0017">
                             <svg t="1649145899448" class="icon" viewBox="0 0 1024 1024" version="1.1"
                                  xmlns="http://www.w3.org/2000/svg" p-id="14861" width="15" height="15">
                                 <path d="M506.942 345.921c25.259 0 42.134-16.916 42.134-42.107 0-25.477-16.848-41.956-42.134-41.956-25.299 0-50.668 16.48-50.668 41.956 0.028 25.204 25.409 42.107 50.668 42.107zM271.257 261.857c-25.259 0-50.79 16.48-50.79 41.956 0 25.19 25.532 42.107 50.79 42.107 25.163 0 42.012-16.916 42.012-42.107-0.014-25.477-16.834-41.956-42.012-41.956zM1010.654 615.492c0-133.202-123.563-246.702-275.237-258.512 0.205-1.652 0.301-3.373-0.068-5.092-30.406-141.79-182.886-248.695-354.7-248.695-194.15 0-352.119 135.387-352.119 301.793 0 89.279 45.574 169.725 131.946 233.158l-30.106 90.508c-1.939 5.885-0.177 12.37 4.506 16.452 2.853 2.458 6.445 3.741 10.076 3.741 2.335 0 4.697-0.546 6.867-1.625l113.036-56.565 13.926 2.827c34.802 7.154 64.853 13.353 101.868 13.353 10.895 0 40.878-3.987 43.404-7.182 40.755 101.99 153.094 175.61 285.273 175.61 33.86 0 68.13-8.164 98.891-15.866l87.136 47.636c2.307 1.257 4.847 1.911 7.359 1.911 3.441 0 6.881-1.161 9.639-3.413 4.847-3.932 6.841-10.404 5.038-16.33l-22.255-74.001c74.602-58.955 115.521-129.488 115.521-199.708z" p-id="14862"></path>
                             </svg>
                         </a>
-                        <a title="github:wttAndroid" href="https://gitee.com/wttAndroid">
+                        <a title="github:dunk-zt05" href="https://github.com/dunk-zt05">
                             <svg t="1649145950732" class="icon" viewBox="0 0 1024 1024" version="1.1"
                                  xmlns="http://www.w3.org/2000/svg" p-id="16367" width="15" height="15">
                                 <path d="M695.765333 981.333333h-276.053333c-26.794667 0-47.317333-21.077333-47.317333-48.64V739.84c0-29.184 6.314667-56.746667 17.365333-81.066667-129.365333-48.64-214.528-150.784-214.528-264.277333 0-53.504 17.365333-103.765333 50.474667-147.498667-12.629333-42.154667-15.786667-95.658667-12.629334-157.269333C216.234667 62.122667 236.8 42.666667 261.973333 42.666667c14.208 0 134.101333 1.621333 203.52 64.853333a504.448 504.448 0 0 1 184.533334 0C717.866667 44.288 837.717333 42.666667 853.504 42.666667c25.216 0 45.738667 19.456 47.317333 45.397333 4.693333 61.610667 0 115.114667-12.629333 157.269333C921.301333 290.688 938.666667 340.906667 938.666667 392.832c0 113.493333-85.162667 215.637333-214.528 264.277333a207.786667 207.786667 0 0 1 17.365333 81.066667v192.896c1.578667 27.562667-20.48 50.261333-45.738667 50.261333z" fill="#172B4D" p-id="16368"></path>
                                 <path d="M403.968 788.394667c-212.949333 0-309.162667-194.56-313.898667-202.666667-11.050667-24.32-1.578667-53.461333 20.48-64.810667 23.68-11.349333 52.053333-1.621333 63.146667 21.077334 3.114667 6.485333 80.426667 157.269333 241.28 149.162666 26.837333-1.621333 48.896 19.456 48.896 46.976 1.578667 27.562667-18.901333 50.261333-45.738667 50.261334h-14.165333z" fill="#172B4D" p-id="16369"></path>
                             </svg>
                         </a>
-                        <a title="email:1457321681@qq.com" href="Mailto:1457321681@qq.com">
+                        <a title="email:dunk_zt05@outlook.com" href="Mailto:dunk_zt05@outlook.com">
                             <svg t="1649145973361" class="icon" viewBox="0 0 1024 1024" version="1.1"
                                  xmlns="http://www.w3.org/2000/svg" p-id="17271" width="15" height="15">
                                 <path d="M983.899806 785.385782V224.886223h0.180631l-0.180631-4.696419c-0.180632-5.238314-0.722526-10.476627-1.806315-15.714941-2.890104-25.469042-21.675781-44.977245-45.519139-47.686717H122.287529c-11.741048 0-23.482096 1.625684-34.861881 5.238314-30.346093 10.295996-50.757453 40.100194-50.576821 74.058917v534.849885c-0.361263 21.314518 5.780208 42.087141 17.701887 59.789028l0.361263 0.722526 5.418946 3.973893c18.243782 21.856412 44.977245 34.319986 73.517022 34.500618H904.421944c37.751984 0 70.265655-27.094726 79.477862-66.291763l0.180631-0.541894c0.361263-5.96084 0.361263-11.741048-0.180631-17.701888zM390.16405 547.494091l55.453872 49.854295 43.893456 40.100194c5.418945 5.96084 13.005468 9.57347 21.133886 9.57347 7.947786 0 15.534309-3.431999 21.133886-9.57347l101.153642-91.941436 272.753572 263.721997H126.622685L390.16405 547.494091z" p-id="17272"></path>
                             </svg>
                         </a>
-                        <a title="QQ:1457321681">
+                        <a title="QQ:1912408149">
                             <svg t="1649146096754" class="icon" viewBox="0 0 1024 1024" version="1.1"
                                  xmlns="http://www.w3.org/2000/svg" p-id="18277" width="15" height="15">
                                 <path d="M537.576602 0c345.434577 0 362.285044 329.787714 362.285044 329.787714 52.356809 69.207276 24.072096 131.794725 24.072096 131.794725 168.504671 264.793055 59.578437 341.22196 29.488318 346.638181-29.488318 5.416222-58.374833-32.49733-58.374833-32.49733s-9.628838 37.913551-33.700934 58.374833c87.86315 40.922563 72.216288 92.075767 72.216288 92.075767s-18.655874 154.061414-383.94993 56.569425l-31.293725-5.416222c-350.248996 126.378504-393.578768-43.931575-393.578768-43.931575s-14.443258-71.012683 53.560413-97.491989c-39.718958-24.072096-53.560413-75.2253-53.560413-75.2253s-35.506341 57.77303-81.845126 36.709946C-3.443754 775.723291-31.728467 587.359141 143.997834 451.351799c0 0-25.275701-80.641521 32.49733-128.785713C176.495163 322.566085 192.142025 0 537.576602 0z" p-id="18278"></path>
@@ -182,22 +170,22 @@
                     <div class="mecar-bottm">
                         <div>
                             <span class="mecarbottm-key">毕业院校</span>
-                            <span class="mecarbottm-value">山西传媒学院</span>
+                            <span class="mecarbottm-value">中山职业技术学院</span>
                         </div>
                         <div>
                             <span class="mecarbottm-key">所在城市</span>
-                            <span class="mecarbottm-value">山西 晋城</span>
+                            <span class="mecarbottm-value">广东 中山</span>
                         </div>
                         <div>
                             <span class="mecarbottm-key">年级</span>
-                            <span class="mecarbottm-value">23届毕业生</span>
+                            <span class="mecarbottm-value">24届毕业生</span>
                         </div>
                     </div>
 
                     <div class="borderbotm"></div>
 
                     <div class="buttom-box">
-                        <a class="button btn-primary" href="Mailto:1457321681@qq.com">联系我</a>
+                        <a class="button btn-primary" href="Mailto:1912408149@qq.com">联系我</a>
                     </div>
                 </div>
                 <!-- ==== 组件7 结束 ==== -->
@@ -206,193 +194,57 @@
             <!-- 右栏（主要内容） -->
             <div class="co-right" id="next-one">
 
-                <!-- 统计卡片 -->
-                <div class="content-li stats-cards flex-3-col">
-                    <div class="carbox borderbefore">
-                        <span>15</span><span class="tag">+</span>
-                        <div class="borderbotm"></div>
-                        <p>完成的个人项目</p>
-                    </div>
-                    <div class="carbox borderbefore">
-                        <span>3</span><span class="tag">+</span>
-                        <div class="borderbotm"></div>
-                        <p>参与的团队项目</p>
-                    </div>
-                    <div class="carbox borderbefore">
-                        <span>5</span><span class="tag">+</span>
-                        <div class="borderbotm"></div>
-                        <p>获奖情况</p>
-                    </div>
-                </div>
-
-                <!-- 我的故事 -->
+                <!-- ============================================
+                板块1：科创50 涨幅前十
+                ============================================ -->
                 <div class="content-li">
                     <h3 class="section-title">
-                        <span>我的故事</span>
+                        <span>科创50 涨幅前十</span>
                         <div class="borderbotm"></div>
                         <span>01</span>
                     </h3>
-                    <div class="carbox quote-box">
-                        <blockquote>
-                            I hope I could keep advancing and let my life shine as a precious stone.
-                        </blockquote>
+                    <div class="carbox stock-panel" id="stockPanel">
+                        <div class="stock-loading">正在加载数据...</div>
+                        <table class="stock-table" id="stockTable" style="display:none;">
+                            <thead>
+                                <tr><th>名称</th><th>代码</th><th>最新价</th><th>涨跌幅</th></tr>
+                            </thead>
+                            <tbody id="stockBody"></tbody>
+                        </table>
+                        <div class="stock-error" id="stockError" style="display:none;"></div>
+                        <div class="stock-update" id="stockUpdate"></div>
                     </div>
                 </div>
 
-                <!-- 视频简历 -->
+                <!-- ============================================
+                板块2：每日笔记 + 日历
+                ============================================ -->
                 <div class="content-li">
                     <h3 class="section-title">
-                        <span>视频简历</span>
+                        <span>每日笔记</span>
                         <div class="borderbotm"></div>
                         <span>02</span>
                     </h3>
-                    <div class="carbox video-section">
-                        <div class="play-btn" id="playbuttom">
-                            <span>
-                                <svg t="1649146869552" class="icon" viewBox="0 0 1024 1024" version="1.1"
-                                     xmlns="http://www.w3.org/2000/svg" p-id="20204" width="50" height="50">
-                                    <path d="M657.92 535.04l-256-160v320z" p-id="20205" fill="#ffffff"></path>
-                                </svg>
-                            </span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 我的能力 -->
-                <div class="content-li">
-                    <h3 class="section-title">
-                        <span>我的能力</span>
-                        <div class="borderbotm"></div>
-                        <span>03</span>
-                    </h3>
-                    <div class="ability-cards flex-2-col">
-                        <div class="carbox">
-                            <svg t="1649230330671" class="ability-icon" viewBox="0 0 1024 1024"><path d="M488.96 506.88h40.96v307.2h-40.96zM803.84 737.28h-97.28c-45.056 0-81.92-36.864-81.92-81.92V502.272h40.96V655.36c0 22.528 18.432 40.96 40.96 40.96h97.28v40.96zM312.32 737.28H215.04v-40.96h97.28c22.528 0 40.96-18.432 40.96-40.96V502.272h40.96V655.36c0 45.056-36.864 81.92-81.92 81.92z" fill="#254665"></path></svg>
-                            <h4>UI设计</h4>
-                            <p>UI排版<br>响应式页面<br>静态页面、动画效果</p>
-                            <a>ORDER NOW</a>
-                        </div>
-                        <div class="carbox">
-                            <svg t="1649230368898" class="ability-icon" viewBox="0 0 1024 1024"><path d="M153.6 460.8h-40.96V179.2c0-45.056 34.816-81.92 78.336-81.92H921.6v230.4h-40.96V138.24H190.976c-20.48 0-37.376 18.432-37.376 40.96v281.6zM843.776 783.36H112.64v-216.064h40.96V742.4h690.176c20.48 0 37.376-18.432 37.376-40.96v-141.824h40.96V701.44c-0.512 45.056-35.328 81.92-78.336 81.92zM220.16 885.76h593.92v40.96H220.16z" fill="#333333"></path></svg>
-                            <h4>网页制作</h4>
-                            <p>HTML、JS、CSS、SCSS<br>JS交互<br>AJAX数据渲染</p>
-                            <a>ORDER NOW</a>
-                        </div>
-                        <div class="carbox">
-                            <svg t="1649230380175" class="ability-icon" viewBox="0 0 1024 1024"><path d="M738.304 689.664h-59.392v-40.96h59.392c89.6 0 162.816-74.24 162.816-164.864 0-91.136-73.216-164.864-162.816-164.864-9.216 0-18.944 1.024-28.16 2.56l-21.504 3.584-2.048-22.016C677.376 211.968 602.112 143.36 512 143.36c-90.624 0-165.888 68.608-175.104 159.744l-2.048 22.016-21.504-3.584c-9.216-1.536-18.432-2.56-28.16-2.56-89.6 0-162.816 74.24-162.816 164.864 0 91.136 73.216 164.864 162.816 164.864h59.904v40.96H285.184c-112.128 0-203.776-92.672-203.776-205.824s91.136-205.824 203.776-205.824c4.608 0 9.728 0 14.336 0.512C319.488 176.64 407.04 102.4 511.488 102.4c104.96 0 192.512 74.24 212.48 175.616 4.608-0.512 9.216-0.512 14.336-0.512 112.128 0 203.776 92.672 203.776 205.824s-91.136 206.336-203.776 206.336z" fill="#333333"></path></svg>
-                            <h4>前端</h4>
-                            <p>Vue框架<br>UI框架<br>UniApp小程序</p>
-                            <a>ORDER NOW</a>
-                        </div>
-                        <div class="carbox">
-                            <svg t="1649230391217" class="ability-icon" viewBox="0 0 1024 1024"><path d="M512 942.08c-99.328 0-174.08-184.832-174.08-430.08s74.752-430.08 174.08-430.08 174.08 184.832 174.08 430.08-74.752 430.08-174.08 430.08z" fill="#333333"></path></svg>
-                            <h4>后端</h4>
-                            <p>Node.js + Express + MySQL<br>Koa<br>Socket</p>
-                            <a>ORDER NOW</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 期望薪资 -->
-                <div class="content-li">
-                    <h3 class="section-title">
-                        <span>期望薪资</span>
-                        <div class="borderbotm"></div>
-                        <span>04</span>
-                    </h3>
-                    <div class="pricing-cards flex-2-col">
-                        <div class="carbox pricing-item popular">
-                            <h3>兼职</h3>
-                            <div class="item-price"><sub>￥</sub>20<sub>h</sub></div>
-                            <div class="borderbotm"></div>
-                            <p>HTML+CSS+JS案例.</p>
-                            <p>静态/动态网站.</p>
-                            <p>Uniapp小程序.</p>
-                            <p class="throughline">毕业论文.</p>
-                            <button class="btn-small buttonsty">聘用</button>
-                        </div>
-                        <div class="carbox pricing-item">
-                            <h3>全职</h3>
-                            <div class="item-price"><sub>￥</sub>5000<sub>M</sub></div>
-                            <div class="borderbotm"></div>
-                            <p>Web网站.</p>
-                            <p>Vue、Uniapp.</p>
-                            <p>Node.js + Koa + MySQL</p>
-                            <p class="throughline">毕业论文.</p>
-                            <button class="btn-small buttonsty">聘用</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 我的专业教师（轮播） -->
-                <div class="content-li">
-                    <h3 class="section-title">
-                        <span>我的专业教师</span>
-                        <div class="borderbotm"></div>
-                        <span>05</span>
-                    </h3>
-                    <div class="carousel">
-                        <div class="carousel-left buttonsty" id="leftimg">
-                            <svg t="1649148549783" class="icon" viewBox="0 0 1024 1024" width="25" height="25">
-                                <path d="M325.399273 235.124364L600.157091 488.727273 325.399273 742.353455a34.909091 34.909091 0 1 0 47.36 51.316363l302.545454-279.272727a34.909091 34.909091 0 0 0 0-51.316364l-302.545454-279.272727a34.909091 34.909091 0 1 0-47.36 51.316364" fill="#ffffff"></path>
-                            </svg>
-                        </div>
-                        <div class="carousel-right buttonsty" id="rightimg">
-                            <svg t="1649148517782" class="icon" viewBox="0 0 1024 1024" width="25" height="25">
-                                <path d="M675.328 765.626182L400.570182 512l274.757818-253.626182a34.909091 34.909091 0 1 0-47.36-51.316363l-302.545455 279.272727a34.909091 34.909091 0 0 0 0 51.316363l302.545455 279.272728a34.909091 34.909091 0 1 0 47.36-51.316364" fill="#ffffff"></path>
-                            </svg>
-                        </div>
-                        <div class="carousel-track" id="carouselTrack">
-                            <div class="carousel-item carbox">
-                                <img src="../assets/images/photos/avatar.jpg" alt="">
-                                <h3>张老师</h3>
-                                <span>Android</span>
-                                <p>业精于勤而荒于嬉，行成于思而毁于随。</p>
+                    <div class="carbox note-panel">
+                        <!-- 日历 -->
+                        <div class="calendar" id="calendarWidget">
+                            <div class="calendar-header">
+                                <button class="cal-nav" id="calPrev">◀</button>
+                                <span id="calTitle">2026年5月</span>
+                                <button class="cal-nav" id="calNext">▶</button>
                             </div>
-                            <div class="carousel-item carbox">
-                                <img src="../assets/images/photos/avatar.jpg" alt="">
-                                <h3>史老师</h3>
-                                <span>Web前端开发</span>
-                                <p>青，取之于蓝而青于蓝；冰，水为之而寒于水。</p>
+                            <div class="calendar-weekdays">
+                                <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
                             </div>
-                            <div class="carousel-item carbox">
-                                <img src="../assets/images/photos/avatar.jpg" alt="">
-                                <h3>杜老师</h3>
-                                <span>JavaWeb</span>
-                                <p>有志者事竟成。</p>
-                            </div>
+                            <div class="calendar-grid" id="calGrid"></div>
                         </div>
-                    </div>
-                </div>
-
-                <!-- 最近完成的案例 -->
-                <div class="content-li">
-                    <h3 class="section-title">
-                        <span>最近完成的案例</span>
-                        <div class="borderbotm"></div>
-                        <span>06</span>
-                    </h3>
-                    <div class="project-cards flex-2-col">
-                        <div class="carbox">
-                            <a class="imgbox" href="http://123.56.144.92/nav/index.html">
-                                <img src="../assets/images/projects/daohanglan.png" alt="">
-                            </a>
-                            <div class="card-body">
-                                导航栏: 基本实现 ul/li/a:hover
-                                <br><br>2022.03.25
-                                <div class="borderbotm"></div>
-                                <a href="http://123.56.144.92/nav/index.html">进入浏览</a>
-                            </div>
-                        </div>
-                        <div class="carbox">
-                            <a class="imgbox" href="http://123.56.144.92/hualang/index.html">
-                                <img src="../assets/images/projects/hualang.png" alt="">
-                            </a>
-                            <div class="card-body">
-                                画廊海报: 基本实现 iframe/a/marquee
-                                <br><br>2022.03.18
-                                <div class="borderbotm"></div>
-                                <a href="http://123.56.144.92/hualang/index.html">进入浏览</a>
+                        <!-- 笔记编辑 -->
+                        <div class="note-editor" id="noteEditor">
+                            <div class="note-date" id="noteDate">请点击日历选择日期</div>
+                            <textarea id="noteText" placeholder="在这里写笔记..."></textarea>
+                            <div class="note-actions">
+                                <button class="btn-small buttonsty" id="noteSave">保存笔记</button>
+                                <button class="btn-small" id="noteExport">导出 JSON</button>
                             </div>
                         </div>
                     </div>
@@ -400,13 +252,10 @@
 
                 <div class="borderbotm"></div>
 
-                <!-- ============================================
-                组件8：页脚
-                ============================================ -->
+                <!-- 页脚 -->
                 <div class="carbox copybottm">
-                    ©2022 wttAndroid
+                    ©2026 Vito
                 </div>
-                <!-- ==== 组件8 结束 ==== -->
 
             </div>
         </div>
@@ -426,8 +275,6 @@
     <script src="../scripts/core/loading.js"></script>
     <script src="../scripts/core/router.js"></script>
     <script src="../scripts/components/canvas-bg.js"></script>
-    <script src="../scripts/components/carousel.js"></script>
-    <script src="../scripts/components/video-modal.js"></script>
     <script src="../scripts/components/music-player.js"></script>
     <script src="../scripts/pages/home.js"></script>
     <script src="../scripts/main.js"></script>

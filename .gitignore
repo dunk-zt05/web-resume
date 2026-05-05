@@ -17,13 +17,11 @@ desktop.ini      # Windows
 *.swp
 *.swo
 
-# --- 大文件（单文件 > 10MB 不建议提交到 Git）---
-# 原则：大文件应存储在图床、CDN 或 Git LFS 中
-# 此处仅保留占位图
-assets/images/backgrounds/*
-!assets/images/backgrounds/.gitkeep
-assets/media/*.mp3
-assets/media/*.mp4
+# --- 大文件（GitHub 单文件限制 100MB）---
+
+# --- 用户数据（本地笔记等）---
+data/*
+!data/notes.json
 
 # --- 临时文件 ---
 *.tmp

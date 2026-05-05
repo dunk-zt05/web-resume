@@ -14,8 +14,16 @@
   height: 780px;
   border-radius: var(--radius-md);
   text-align: center;
-  border: 1px solid var(--color-bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   padding: 0 30px;
+  background-color: rgba(0, 20, 40, 0.75);
+  backdrop-filter: blur(10px);
+  color: #f0f0f0;
+}
+
+.me-card h3 {
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
 }
 
 /* 滚动时固定在屏幕中央 */
@@ -109,7 +117,7 @@
 
 .mecar-bottm .mecarbottm-value {
   font-weight: 500;
-  color: #747474;
+  color: #cfcfcf;
 }
 
 /* 联系方式图标 */

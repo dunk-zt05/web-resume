@@ -87,6 +87,15 @@
   width: 100%;
 }
 
+/* 页面主体背景 */
+body {
+  background-image: url("../assets/images/backgrounds/卡通-小王子-日落.png");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
 /* 星空画布 */
 .canvas-wrap {
   position: fixed;
@@ -138,16 +147,44 @@
 }
 
 /* 音乐播放器 */
-.music-wrap {
+.music-player {
   position: fixed;
-  right: -14%;
+  right: 24px;
   bottom: 30px;
   z-index: var(--z-header);
-  transition: right var(--transition-base);
 }
 
-.music-wrap:hover {
-  right: 0;
+.music-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(0, 20, 40, 0.65);
+  backdrop-filter: blur(10px);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-base);
+}
+
+.music-btn:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  box-shadow: 0 0 16px rgba(255, 129, 129, 0.3);
+}
+
+.music-btn.playing {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+  animation: music-pulse 2s ease-in-out infinite;
+  box-shadow: 0 0 12px rgba(255, 129, 129, 0.25);
+}
+
+@keyframes music-pulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(255, 129, 129, 0.2); }
+  50%      { box-shadow: 0 0 20px rgba(255, 129, 129, 0.5); }
 }
 
 /* SVG 通用 */

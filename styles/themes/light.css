@@ -16,24 +16,106 @@
   --color-bg-card-hover: rgba(255, 255, 255, 0.8);
   --color-bg-light: #f4f5f7;
 
-  --color-text-primary: #00283a;
-  --color-text-secondary: #7b7b7d;
+  --color-text-primary: #1a2a3a;
+  --color-text-secondary: #555;
   --color-text-muted: #8892b0;
 
   --color-border: #ffffff;
-  --color-divider: rgba(0, 0, 0, 0.1);
+  --color-divider: rgba(0, 0, 0, 0.12);
 
   --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.08);
   --shadow-nav: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
-/* 亮色主题下导航栏背景的特殊处理 */
+/* 亮色主题下导航栏背景图 */
 .theme-light .navigation {
   background-image: url("../../assets/images/backgrounds/default-bg.jpg");
-  /* 如果背景图不存在，浏览器静默忽略 */
 }
 
-/*
- * 如果未来想添加更多主题，只需类似地创建 .theme-xxx { } 即可，
- * 例如：.theme-high-contrast { ... } 或 .theme-warm { ... }
- */
+/* ---- 亮色毛玻璃组件 ---- */
+.theme-light .header {
+  background-color: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(10px);
+}
+
+.theme-light .me-card {
+  background-color: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(10px);
+  border-color: rgba(0, 0, 0, 0.08);
+  color: #333;
+}
+
+.theme-light .me-card h3 {
+  color: #1a2a3a;
+  text-shadow: none;
+}
+
+.theme-light .mecar-bottm .mecarbottm-value {
+  color: #666;
+}
+
+.theme-light .stock-panel {
+  background-color: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(10px);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+.theme-light .stock-table tbody tr:hover {
+  background-color: rgba(0, 0, 0, 0.03);
+}
+
+.theme-light .stock-table tbody td {
+  border-bottom-color: rgba(0, 0, 0, 0.06);
+}
+
+.theme-light .stock-table thead th {
+  color: var(--color-text-muted);
+}
+
+.theme-light .note-panel {
+  background-color: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(10px);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+.theme-light .calendar-day {
+  background-color: rgba(0, 0, 0, 0.02);
+  color: #333;
+}
+
+.theme-light .calendar-day:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.theme-light .calendar-day.other-month {
+  color: rgba(0, 0, 0, 0.15);
+}
+
+.theme-light .note-dot.no-note {
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+.theme-light #noteText {
+  background-color: rgba(0, 0, 0, 0.03);
+  border-color: rgba(0, 0, 0, 0.1);
+  color: #333;
+}
+
+.theme-light #noteText::placeholder {
+  color: rgba(0, 0, 0, 0.2);
+}
+
+.theme-light .music-btn {
+  background: rgba(255, 255, 255, 0.65);
+  border-color: rgba(0, 0, 0, 0.15);
+  color: #999;
+}
+
+.theme-light .note-actions #noteExport {
+  background: rgba(0, 0, 0, 0.05);
+  color: #333;
+}
+
+.theme-light .note-actions #noteExport:hover {
+  background: rgba(0, 0, 0, 0.1);
+}

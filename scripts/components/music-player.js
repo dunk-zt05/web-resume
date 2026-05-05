@@ -1,8 +1,11 @@
 /* ============================================
  * scripts/components/music-player.js — 音乐播放器组件
  *
- * 教学点：从 index1.js 中提取的音乐播放逻辑。
- *   单一职责：只处理背景音乐的播放和暂停。
+ * 教学点：单一职责 — 只处理背景音乐的播放和暂停。
+ *
+ * 交互：点击右下角圆形按钮，切换播放/暂停。
+ *   播放时按钮有脉冲动画 + 高亮色。
+ *   暂停时恢复灰色静态状态。
  * ============================================ */
 
 (function(global) {
@@ -14,18 +17,23 @@
         },
 
         _bindEvents: function() {
-            var $wrap = $('#musicwrap');
-            var $audio = $('#play1');
+            var audio = document.getElementById('bgMusic');
+            var btn = document.getElementById('musicBtn');
 
-            if (!$wrap.length || !$audio.length) return;
+            if (!audio || !btn) return;
 
-            $wrap.on('click', function() {
-                if ($wrap.hasClass('paused')) {
-                    $wrap.removeClass('paused');
-                    $audio[0].play();
+            btn.addEventListener('click', function() {
+                if (audio.paused) {
+                    audio.play().then(function() {
+                        btn.classList.add('playing');
+                        btn.setAttribute('title', '暂停音乐');
+                    }).catch(function() {
+                        // 浏览器可能阻止自动播放，静默处理
+                    });
                 } else {
-                    $wrap.addClass('paused');
-                    $audio[0].pause();
+                    audio.pause();
+                    btn.classList.remove('playing');
+                    btn.setAttribute('title', '播放音乐');
                 }
             });
         }

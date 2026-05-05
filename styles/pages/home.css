@@ -1,304 +1,10 @@
 /* ============================================
  * L4 页面层 — 首页特有样式
  *
- * 包含：统计卡片、引用块、视频弹窗区域、
- *       能力卡片、轮播区、项目卡片、价格卡片
+ * 包含：科创50股票表格、日历组件、笔记编辑器
  * ============================================ */
 
-/* ---- 统计卡片（3栏） ---- */
-.stats-cards .carbox {
-  text-align: center;
-  border-radius: var(--radius-md);
-  padding: 30px 20px;
-  box-sizing: border-box;
-}
-
-.stats-cards .carbox > span {
-  font-size: 24px;
-  font-weight: 900;
-  color: var(--color-text-primary);
-  line-height: 20px;
-  display: inline-block;
-}
-
-.stats-cards .carbox > span.tag {
-  color: var(--color-accent);
-  font-size: 18px;
-}
-
-.stats-cards .carbox > p {
-  text-transform: uppercase;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  color: var(--color-text-primary);
-  transition: var(--transition-slow);
-  margin: 0;
-}
-
-/* ---- 引用块 ---- */
-.quote-box {
-  min-height: 50px;
-  padding: 40px;
-  box-shadow: var(--shadow-card);
-}
-
-.quote-box blockquote {
-  position: relative;
-  padding: 0;
-  margin: 0;
-  display: block;
-  color: var(--color-text-primary);
-  font-style: italic;
-  font-size: 16px;
-  font-weight: 500;
-}
-
-.quote-box blockquote::before,
-.quote-box blockquote::after {
-  margin: 0;
-  width: 50px;
-  color: var(--color-accent);
-  line-height: 55px;
-  content: '"';
-  position: absolute;
-  font-size: 54px;
-}
-
-.quote-box blockquote::before {
-  top: -25px;
-  left: -25px;
-}
-
-.quote-box blockquote::after {
-  bottom: -40px;
-  right: -25px;
-}
-
-/* ---- 视频播放区域 ---- */
-.video-section {
-  position: relative;
-  min-height: 380px;
-  background-image: url("../../assets/images/videoback.jpg");
-  background-size: 100%;
-}
-
-.video-section .play-btn {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: 60px;
-  height: 60px;
-  line-height: 60px;
-  border-radius: 50%;
-  background-color: var(--color-accent);
-  color: white;
-  text-align: center;
-  font-weight: bold;
-  font-size: 30px;
-  cursor: pointer;
-}
-
-.play-btn::after {
-  position: absolute;
-  content: '';
-  display: inline-block;
-  width: 60px;
-  height: 60px;
-  left: 0;
-  top: 0;
-  z-index: -1;
-  background-color: inherit;
-  border-radius: 50%;
-  animation: play-pulse 1s infinite;
-}
-
-@keyframes play-pulse {
-  from { opacity: 1; transform: scale(0.9); }
-  to   { opacity: 0; transform: scale(1.5); }
-}
-
-/* ---- 能力卡片 ---- */
-.ability-cards > div {
-  box-sizing: border-box;
-  padding: 25px;
-  flex: 0 0 48%;
-  min-height: 250px;
-  margin-bottom: 20px;
-  font-weight: 500;
-  letter-spacing: 0.05em;
-}
-
-.ability-cards > div p {
-  font-size: 13px;
-  color: var(--color-text-secondary);
-}
-
-.ability-cards > div a {
-  position: relative;
-  display: inline-block;
-  color: var(--color-accent);
-  margin-top: 10px;
-  cursor: pointer;
-  padding-right: 30px;
-}
-
-.ability-cards > div a::after {
-  position: absolute;
-  right: 10px;
-  top: 50%;
-  content: '';
-  width: 0;
-  height: 0;
-  border-top: 4px solid transparent;
-  border-left: 8px solid var(--color-accent);
-  border-bottom: 4px solid transparent;
-  animation: arrow-move 1s infinite;
-}
-
-.ability-icon {
-  width: 45px;
-  height: 45px;
-}
-
-/* ---- 轮播区 ---- */
-.carousel {
-  position: relative;
-  overflow: hidden;
-}
-
-.carousel .carousel-left,
-.carousel .carousel-right {
-  transition: var(--transition-base);
-  position: absolute;
-  width: 40px;
-  height: 40px;
-  line-height: 40px;
-  border-radius: 50%;
-  background-color: var(--color-bg-card);
-  text-align: center;
-  font-weight: bold;
-  font-size: 20px;
-  z-index: 1;
-  color: white;
-  top: 10%;
-  opacity: 0;
-  cursor: pointer;
-}
-
-.carousel:hover .carousel-left {
-  transform: translateX(100%);
-  opacity: 1;
-  background-color: var(--color-accent);
-}
-
-.carousel:hover .carousel-right {
-  transform: translateX(-100%);
-  opacity: 1;
-  background-color: var(--color-bg-primary);
-}
-
-.carousel .carousel-left  { right: 15%; }
-.carousel .carousel-right { left: 15%; }
-
-.carousel-track {
-  min-width: 100%;
-  transition: transform 1s ease;
-  transform: translate3d(0, 0, 0);
-}
-
-.carousel-track > .carousel-item {
-  display: inline-block;
-  height: 300px;
-  box-sizing: border-box;
-  width: 680px;
-  text-align: center;
-  padding: 50px 20px;
-}
-
-.carousel-item > img {
-  width: 50px;
-  height: 50px;
-  border: solid 3px #fcfcfe;
-  border-radius: 50%;
-  box-shadow: var(--shadow-card);
-  display: inline-block;
-}
-
-/* ---- 项目卡片 ---- */
-.project-cards > div {
-  display: inline-block;
-  overflow: hidden;
-  flex: 0 0 48%;
-  margin-bottom: 20px;
-}
-
-.project-cards .borderbotm {
-  margin-left: 0;
-  margin-right: 0;
-}
-
-.project-cards .card-body {
-  padding: 20px;
-}
-
-.project-cards a {
-  display: block;
-  color: var(--color-accent);
-  margin-top: 10px;
-  cursor: pointer;
-}
-
-/* ---- 价格卡片 ---- */
-.pricing-cards > .pricing-item {
-  flex: 0 0 48%;
-  min-height: 300px;
-  text-align: center;
-  padding: 50px 0;
-  position: relative;
-  overflow: hidden;
-}
-
-.pricing-item.popular::after {
-  content: '欢迎聘用';
-  text-align: center;
-  color: #fcfcfe;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  line-height: 20px;
-  height: 20px;
-  padding: 0 40px;
-  background-color: var(--color-accent);
-  transform: rotate(45deg);
-  position: absolute;
-  top: 23px;
-  right: -40px;
-}
-
-.pricing-item h3 { margin-bottom: 30px; }
-.pricing-item p  { margin: 15px 0; }
-
-.item-price {
-  font-size: 28px;
-  font-family: fantasy;
-  text-align: center;
-}
-
-.item-price sub {
-  font-size: 14px;
-  color: rgba(204, 205, 207, 0.7);
-  font-weight: 300;
-  vertical-align: middle;
-}
-
-.throughline {
-  text-decoration: line-through;
-  opacity: 0.5;
-}
-
-/* 用于各区块的标题行（标题 + 分割线） */
+/* ---- 区块标题行（标题 + 分割线） ---- */
 .section-title {
   display: flex;
   align-items: center;
@@ -312,12 +18,273 @@
   border-bottom: 1px dashed var(--color-divider);
 }
 
+/* ============================================
+ * 板块1：科创50 股票表格
+ * ============================================ */
+.stock-panel {
+  padding: 28px 24px;
+  overflow-x: auto;
+  background-color: rgba(0, 20, 40, 0.75);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.stock-loading,
+.stock-error {
+  text-align: center;
+  padding: 30px 0;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.stock-error {
+  color: var(--color-accent);
+}
+
+.stock-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.stock-table thead th {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--color-divider);
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.stock-table tbody td {
+  padding: 10px 8px;
+  border-bottom: 1px solid rgba(187, 185, 185, 0.1);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.stock-table tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.stock-table .stock-code {
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.stock-up {
+  color: #ff4d4f !important;
+  font-weight: 600;
+}
+
+.stock-down {
+  color: #52c41a !important;
+  font-weight: 600;
+}
+
+.stock-update {
+  margin-top: 12px;
+  font-size: 11px;
+  color: var(--color-text-muted);
+  text-align: right;
+}
+
+/* ============================================
+ * 板块2：每日笔记 + 日历
+ * ============================================ */
+.note-panel {
+  padding: 28px 24px;
+  background-color: rgba(0, 20, 40, 0.75);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* 板块间距 */
+.content-li {
+  margin-bottom: 24px;
+}
+
+/* ---- 日历 ---- */
+.calendar {
+  margin-bottom: 20px;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.calendar-header span {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.cal-nav {
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font-size: 14px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: color var(--transition-fast);
+}
+
+.cal-nav:hover {
+  color: var(--color-accent);
+}
+
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.calendar-weekdays span {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  padding: 4px 0;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.calendar-day {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--color-text-primary);
+  background-color: rgba(255, 255, 255, 0.03);
+  transition: background-color var(--transition-fast);
+  position: relative;
+  max-width: 38px;
+  margin: 0 auto;
+}
+
+.calendar-day:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.calendar-day.other-month {
+  color: rgba(255, 255, 255, 0.2);
+  cursor: default;
+}
+
+.calendar-day.today {
+  border: 1px solid var(--color-accent);
+}
+
+.calendar-day.selected {
+  background-color: rgba(255, 129, 129, 0.2);
+  border: 1px solid var(--color-accent);
+}
+
+/* 笔记标记：实心圆 = 有笔记，空心圆 = 无笔记 */
+.note-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  margin-top: 2px;
+}
+
+.note-dot.has-note {
+  background-color: var(--color-accent-glow);
+}
+
+.note-dot.no-note {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+}
+
+/* ---- 笔记编辑器 ---- */
+.note-editor {
+  border-top: 1px solid var(--color-divider);
+  padding-top: 15px;
+}
+
+.note-date {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  margin-bottom: 10px;
+}
+
+#noteText {
+  width: 100%;
+  min-height: 150px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-primary);
+  padding: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  resize: vertical;
+  font-family: inherit;
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+#noteText:focus {
+  border-color: var(--color-accent);
+}
+
+#noteText::placeholder {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.note-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.note-actions .btn-small {
+  padding: 6px 16px;
+  border: none;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.note-actions .buttonsty {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.note-actions .buttonsty:hover {
+  opacity: 0.85;
+}
+
+.note-actions #noteExport {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--color-text-primary);
+}
+
+.note-actions #noteExport:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
 /* ---- 响应式 ---- */
-@media screen and (max-width: 550px) {
-  .stats-cards {
-    display: block !important;
+@media screen and (max-width: 950px) {
+  .stock-table {
+    font-size: 12px;
   }
-  .carousel-item {
-    width: auto;
+
+  .calendar-day {
+    font-size: 11px;
   }
 }
