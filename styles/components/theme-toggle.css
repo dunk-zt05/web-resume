@@ -1,0 +1,45 @@
+/* ============================================
+ * L3 组件层 — 主题切换开关
+ *
+ * 教学点：小而独立的 UI 组件。
+ * 原项目用 JS 操作内联 style，现在改为纯 CSS 控制外观，
+ * JS 只负责在 <html> 上切换 .theme-light class。
+ * ============================================ */
+
+.kaig-bottm img {
+  width: 15px;
+  height: 15px;
+}
+
+.kaig-bottm .my-radio {
+  position: relative;
+  display: inline-block;
+  height: 20px;
+  width: 40px;
+  vertical-align: middle;
+  background: #f4f5f7;
+  border-radius: 2em;
+  box-shadow: inset 0 0 4px -1px rgba(0, 0, 0, 0.15);
+  transition: var(--transition-slow);
+  cursor: pointer;
+}
+
+/* 滑块 */
+.kaig-bottm .my-radio > i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  display: inline-block;
+  width: 35%;
+  border: solid 3px #afb42b;
+  border-radius: 50%;
+  background: #fcfcfe;
+  transition: all 0.2s ease;
+}
+
+/* 激活态（暗色模式 = 滑块在右边） */
+.kaig-bottm .my-radio.active > i {
+  right: 0;
+  left: auto;
+}

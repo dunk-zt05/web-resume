@@ -1,0 +1,89 @@
+/* ============================================
+ * L2 布局层 — 顶部导航栏
+ *
+ * 教学点：固定定位 header 是大多数网站的标配。
+ * 注意 z-index 层级管理，header 需要在内容之上。
+ * ============================================ */
+
+.header {
+  position: fixed;
+  z-index: var(--z-header);
+  top: 0;
+  width: 100%;
+  height: var(--header-height);
+  line-height: var(--header-height);
+  background-color: var(--color-bg-card);
+  border-radius: 0% 0% var(--radius-md) var(--radius-md);
+  box-shadow: var(--shadow-nav);
+}
+
+.header > div {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* 顶部和底部的装饰条 */
+.borderbefore::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 8%;
+  right: 8%;
+  height: 10px;
+  background-color: var(--color-border);
+  border-radius: var(--radius-sm) var(--radius-sm) 0% 0%;
+  opacity: 0.3;
+}
+
+.borderafter::after {
+  content: '';
+  position: absolute;
+  top: var(--header-height);
+  left: 0;
+  right: 0;
+  height: 8px;
+  background-color: var(--color-border);
+  border-radius: 0% 0% var(--radius-sm) var(--radius-sm);
+  opacity: 0.3;
+}
+
+/* ---- 汉堡菜单（移动端）---- */
+.min_menu {
+  display: none;
+  height: 2px;
+  width: 15px;
+  background-color: var(--color-text-primary);
+  border-radius: 2px;
+  position: relative;
+  transition: var(--transition-slow);
+}
+
+.min_menu::before,
+.min_menu::after {
+  content: "";
+  position: absolute;
+  background-color: inherit;
+  transition: var(--transition-slow);
+  display: block;
+  width: 15px;
+  height: 2px;
+  border-radius: 2px;
+}
+
+.min_menu::before { bottom: -5px; }
+.min_menu::after  { top: -5px; }
+
+.min_menu-wrap {
+  min-width: 50px;
+}
+
+/* 汉堡菜单激活态（X 形） */
+.min_menu-wrap.active .min_menu {
+  transform: rotate(45deg);
+}
+.min_menu-wrap.active .min_menu::after {
+  transform: translate(0, 5px) rotate(-90deg);
+}
+.min_menu-wrap.active .min_menu::before {
+  transform: translate(0, -5px) rotate(-90deg);
+}

@@ -1,0 +1,39 @@
+/* ============================================
+ * L5 主题层 — 亮色主题
+ *
+ * 当 <html class="theme-light"> 时生效。
+ * 覆盖 :root 中定义的默认（暗色）变量值。
+ *
+ * 切换方式：JS 只需一行代码
+ *   document.documentElement.classList.toggle('theme-light');
+ *
+ * 比原项目逐条 setProperty 优雅得多。
+ * ============================================ */
+
+.theme-light {
+  --color-bg-primary: #f4f5f7;
+  --color-bg-card: #ffffff;
+  --color-bg-card-hover: rgba(255, 255, 255, 0.8);
+  --color-bg-light: #f4f5f7;
+
+  --color-text-primary: #00283a;
+  --color-text-secondary: #7b7b7d;
+  --color-text-muted: #8892b0;
+
+  --color-border: #ffffff;
+  --color-divider: rgba(0, 0, 0, 0.1);
+
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-nav: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* 亮色主题下导航栏背景的特殊处理 */
+.theme-light .navigation {
+  background-image: url("../../assets/images/backgrounds/default-bg.jpg");
+  /* 如果背景图不存在，浏览器静默忽略 */
+}
+
+/*
+ * 如果未来想添加更多主题，只需类似地创建 .theme-xxx { } 即可，
+ * 例如：.theme-high-contrast { ... } 或 .theme-warm { ... }
+ */

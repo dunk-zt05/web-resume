@@ -1,0 +1,59 @@
+/* ============================================
+ * L3 组件层 — 卡片
+ *
+ * 教学点：卡片是最常见的前端组件。
+ * 把卡片的"骨架"样式抽出来，页面特有样式覆盖即可。
+ * ============================================ */
+
+.carbox {
+  background-color: var(--color-bg-card);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+/* 带悬停效果的图片卡片（用于项目展示页） */
+.img-card {
+  overflow: hidden;
+  position: relative;
+}
+
+.img-card > img {
+  width: 100%;
+  height: 100%;
+  transform: scale(1.1);
+  transition: transform var(--transition-base);
+}
+
+.img-card:hover > img {
+  transform: scale(1);
+}
+
+/* 卡片标题（从底部滑入） */
+.img-card .card-title {
+  position: absolute;
+  bottom: -75px;
+  left: 0;
+  right: 0;
+  height: 75px;
+  text-align: center;
+  background-color: var(--color-bg-card-hover);
+  color: var(--color-text-primary);
+  transition: all var(--transition-base);
+  transform: scale(1);
+  font-size: 12px;
+}
+
+.img-card:hover .card-title {
+  bottom: 0;
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+.card-title h6 {
+  font-size: 12px;
+  margin: 15px 0 8px;
+}
+
+/* 图片卡片高度预设 */
+.img-card-h-sm { height: 180px; }
+.img-card-h-md { height: 300px; }

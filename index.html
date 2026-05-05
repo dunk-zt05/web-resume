@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="theme-dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人简历 - 首页</title>
+    <!--
+    ============================================
+    教学点1：index.html — 统一入口文件
+    ============================================
+
+    为什么需要 index.html？
+
+    1. 服务器约定：几乎所有的 Web 服务器（Apache, Nginx, IIS）
+       默认将 index.html 作为目录的默认首页。
+       访问 http://你的域名/ → 自动返回 index.html
+
+    2. SEO 友好：搜索引擎爬虫优先抓取 index.html
+
+    3. 用户体验：用户不需要记住具体的文件名，只需输入域名
+
+    原项目问题：没有 index.html，入口是 index2.html，
+    对于不熟悉项目的人来说，完全不知道从哪里开始。
+    -->
+
+    <!-- 2秒后自动跳转到首页 -->
+    <meta http-equiv="refresh" content="2;url=pages/home.html">
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #02162b;
+            color: #fff;
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+        }
+        .landing {
+            text-align: center;
+        }
+        .landing h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        .landing p {
+            color: #8892b0;
+            margin: 0.5rem 0;
+        }
+        .loader {
+            margin: 1.5rem auto 0;
+            width: 40px;
+            height: 40px;
+            border: 3px solid #8892b0;
+            border-top-color: #00d4ff;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="landing">
+        <h1>🎯 个人简历网站</h1>
+        <p>正在跳转到首页...</p>
+        <div class="loader"></div>
+        <p style="font-size:0.85rem;margin-top:1.5rem;color:#5a6a8a;">
+            如果没有自动跳转，<a href="pages/home.html" style="color:#00d4ff;">点此进入</a>
+        </p>
+    </div>
+</body>
+</html>

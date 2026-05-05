@@ -1,0 +1,65 @@
+/* ============================================
+ * L3 组件层 — 时间线
+ *
+ * 教学点：工作经历时间线是简历页的核心视觉组件。
+ * ============================================ */
+
+.timeline {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.timeline > .timeline-item {
+  flex: 0 0 50%;
+  position: relative;
+}
+
+/* 右侧的进度条标记 */
+.timeline > .timeline-item::after {
+  position: absolute;
+  right: 0;
+  top: 0;
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 100%;
+  background-color: var(--color-bg-card);
+}
+
+.timeline .timeline-content {
+  min-height: 150px;
+  margin: 0 20px 20px;
+  padding: 30px;
+  box-sizing: content-box;
+}
+
+/* 时间线圆点 */
+.timeline-dot {
+  position: relative;
+}
+
+.timeline-dot:hover .dot {
+  opacity: 1;
+}
+
+.timeline-dot .dot {
+  transition: all var(--transition-fast);
+  position: absolute;
+  right: -6px;
+  z-index: 1;
+  top: 10px;
+  width: 18px;
+  height: 18px;
+  background-color: var(--color-bg-card);
+  border-radius: 50%;
+  box-sizing: border-box;
+  border: 5px solid var(--color-accent);
+  opacity: 0.5;
+}
+
+/* ---- 响应式 ---- */
+@media screen and (max-width: 550px) {
+  .timeline {
+    display: block;
+  }
+}

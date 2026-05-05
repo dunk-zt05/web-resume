@@ -1,0 +1,170 @@
+/* ============================================
+ * L4 页面层 — 博客页
+ *
+ * 包含：博客分类标签、博客列表卡片、引用块
+ * ============================================ */
+
+/* ---- 分类标签栏 ---- */
+.time-tags-wrap {
+  margin-bottom: 20px;
+}
+
+.time-tags-wrap span {
+  position: relative;
+  margin-right: 10px;
+  border-radius: var(--radius-md);
+  padding: 5px;
+  cursor: pointer;
+  background: var(--color-bg-card);
+}
+
+.time-tags-wrap span > i {
+  position: absolute;
+  right: -8px;
+  top: -5px;
+  text-align: center;
+  background-color: var(--color-accent);
+  width: 18px;
+  height: 18px;
+  line-height: 18px;
+  border-radius: 50%;
+  font-style: normal;
+}
+
+/* ---- 统计卡片 ---- */
+.blog-stats {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.blog-stats > .carbox {
+  flex: 0 0 32%;
+  text-align: center;
+  border-radius: var(--radius-md);
+  padding: 30px 20px;
+  box-sizing: border-box;
+  margin-bottom: 10px;
+}
+
+.blog-stats .carbox > svg {
+  margin-bottom: 10px;
+}
+
+.blog-stats .carbox > svg path {
+  fill: var(--color-text-primary);
+}
+
+.blog-stats .carbox > span.tag {
+  color: var(--color-accent);
+  font-size: 18px;
+}
+
+.blog-stats .carbox > p {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--color-text-primary);
+  transition: var(--transition-slow);
+  margin: 0;
+}
+
+/* ---- 博客列表 ---- */
+.blog-list .blog-item {
+  display: block;
+  margin-bottom: 20px;
+  padding: 0.5rem;
+  cursor: pointer;
+}
+
+.blog-item h3 {
+  margin: 0;
+}
+
+.blog-item p {
+  margin: 20px 0;
+  opacity: 0.8;
+}
+
+.blog-item .address-wrap {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.address-wrap svg path {
+  fill: var(--color-text-secondary);
+}
+
+.address-left span {
+  margin-right: 5px;
+}
+
+.address-left span.zd {
+  color: var(--color-accent);
+}
+
+/* ---- 文本引用块 ---- */
+.text-block {
+  padding: 10px;
+  background-color: var(--color-bg-card);
+  border-radius: var(--radius-md);
+}
+
+.text-block blockquote {
+  position: relative;
+  display: block;
+  color: var(--color-text-primary);
+  font-style: italic;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.text-block blockquote::before,
+.text-block blockquote::after {
+  margin: 0;
+  width: 50px;
+  color: var(--color-accent);
+  line-height: 55px;
+  content: '"';
+  position: absolute;
+  font-size: 54px;
+}
+
+.text-block blockquote::before {
+  top: -25px;
+  left: -25px;
+}
+
+.text-block blockquote::after {
+  bottom: -42px;
+  right: -35px;
+}
+
+/* ---- 博客图片区 ---- */
+.blog-images {
+  display: flex;
+  overflow: hidden;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.blog-images img {
+  flex: 1;
+  min-width: 45%;
+  margin-bottom: 20px;
+  margin-left: 10px;
+  border-radius: var(--radius-md);
+}
+
+/* ---- 响应式 ---- */
+@media screen and (max-width: 550px) {
+  .blog-stats {
+    display: block;
+  }
+  .time-tags-wrap span {
+    display: block;
+    margin-bottom: 8px;
+  }
+}

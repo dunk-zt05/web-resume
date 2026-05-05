@@ -1,0 +1,26 @@
+/* ============================================
+ * L4 页面层 — 项目展示页
+ *
+ * 原项目：home.css（名字不直观，实际是项目展示页）
+ * 现在命名为 projects.css，职责清晰。
+ * ============================================ */
+
+.project-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.project-grid > .img-card {
+  flex: 0 0 48%;
+  position: relative;
+  margin-bottom: 40px;
+}
+
+/* ---- 响应式 ---- */
+@media screen and (max-width: 550px) {
+  .project-grid > .img-card {
+    flex: auto;
+    min-height: auto;
+  }
+}

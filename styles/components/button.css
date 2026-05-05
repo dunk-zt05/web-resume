@@ -1,0 +1,89 @@
+/* ============================================
+ * L3 组件层 — 按钮
+ *
+ * 教学点：统一的按钮样式确保全站视觉一致性。
+ * ============================================ */
+
+.buttonsty {
+  cursor: pointer;
+  transition: var(--transition-slow);
+}
+
+.buttonsty:hover {
+  transform: scale(1.03);
+}
+
+/* 主按钮（带光泽动画） */
+.btn-primary {
+  display: block;
+  margin: 0 auto;
+  border: none;
+  height: 40px;
+  line-height: 40px;
+  width: 200px;
+  color: var(--color-text-primary);
+  border-radius: 50px;
+  background: linear-gradient(-45deg,
+    var(--color-accent) 50%, #fff 60%, var(--color-accent) 70%);
+  background-size: 600% 100%;
+  animation: btn-shine 5s infinite;
+  cursor: pointer;
+}
+
+@keyframes btn-shine {
+  0%   { background-position-x: 100%; }
+  50%  { background-position-x: 0%; }
+  100% { background-position-x: -100%; }
+}
+
+/* 圆角小按钮 */
+.btn-small {
+  white-space: nowrap;
+  background-color: var(--color-accent);
+  border: solid 2px var(--color-accent);
+  height: 30px;
+  color: var(--color-text-primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  border-radius: 20px;
+  padding: 0 30px;
+  cursor: pointer;
+}
+
+/* 导航区域按钮 */
+.nav-btn {
+  display: inline-block;
+  height: 28px;
+  line-height: 28px;
+  padding: 0 35px 0 20px;
+  border: 2px solid white;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: transform var(--transition-base);
+  color: #fcfcfe;
+  position: relative;
+}
+
+.nav-btn:hover {
+  transform: scale(1.1);
+  color: #fff;
+}
+
+.nav-btn::after {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  content: '';
+  width: 0;
+  height: 0;
+  border-top: 4px solid transparent;
+  border-left: 8px solid #fff;
+  border-bottom: 4px solid transparent;
+  animation: arrow-move 1s infinite;
+}
+
+@keyframes arrow-move {
+  0%   { opacity: 1; transform: translateX(-8px) translateY(-50%); }
+  100% { opacity: 0; transform: translateX(5px) translateY(-50%); }
+}

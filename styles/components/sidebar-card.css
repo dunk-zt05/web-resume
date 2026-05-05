@@ -1,0 +1,152 @@
+/* ============================================
+ * L3 组件层 — 侧边栏个人信息卡
+ *
+ * 教学点：这是在多个页面中重复出现的"个人名片"组件。
+ * 原项目中这段样式在 base.css 的 .me-card 区域，
+ * 现在独立出来，边界清晰。
+ * ============================================ */
+
+/* 卡片主体 */
+.me-card {
+  width: fit-content;
+  min-width: 285px;
+  transform: translateY(-351px);
+  height: 780px;
+  border-radius: var(--radius-md);
+  text-align: center;
+  border: 1px solid var(--color-bg-card);
+  padding: 0 30px;
+}
+
+/* 滚动时固定在屏幕中央 */
+.me-card.scroll {
+  position: fixed !important;
+  top: 49%;
+}
+
+/* 头像区域 */
+.mecar-title {
+  margin-top: 40px;
+}
+
+.me-image {
+  position: relative;
+  display: inline-block;
+}
+
+.me-image > img {
+  width: 100px;
+  height: 100px;
+  border: solid 3px #fcfcfe;
+  border-radius: 50%;
+  box-shadow: var(--shadow-card);
+}
+
+/* 头像上的在线状态小球 */
+.me-image > .status {
+  height: 20px;
+  width: 20px;
+  box-shadow: var(--shadow-card);
+  border-radius: 50%;
+  position: absolute;
+  border: solid 3px #fcfcfe;
+  right: 0;
+  bottom: 0;
+  background-color: var(--color-accent);
+  overflow: hidden;
+  color: #fff;
+  transition: width 0.2s ease-in-out, visible 0.2s ease-in-out;
+}
+
+.me-image:hover .status {
+  width: 100px;
+  border-radius: 20px;
+}
+
+.me-image:hover .status i {
+  width: 100%;
+  visibility: visible;
+}
+
+/* 打字机效果名称 */
+.me-hover span {
+  margin: 0 auto;
+  display: block;
+  font-size: 14px;
+  border-right: 0.08em solid;
+  width: 28ch;
+  white-space: nowrap;
+  overflow: hidden;
+  animation: typing 3s steps(28, end),
+             blink-caret 0.3s step-end infinite alternate;
+}
+
+@keyframes typing {
+  from { width: 0; }
+}
+@keyframes blink-caret {
+  50% { border-color: transparent; }
+}
+
+/* 虚线分割 */
+.me-card .borderbotm {
+  border-bottom: 1px dashed var(--color-divider);
+  height: 0;
+  margin: 35px 0;
+}
+
+/* 信息行 */
+.mecar-bottm > div {
+  display: flex;
+  justify-content: space-between;
+  height: 25px;
+  line-height: 25px;
+}
+
+.mecar-bottm .mecarbottm-key {
+  font-weight: 500;
+}
+
+.mecar-bottm .mecarbottm-value {
+  font-weight: 500;
+  color: #747474;
+}
+
+/* 联系方式图标 */
+.me-card .lianxi-list a {
+  display: inline-block;
+}
+
+.me-card .lianxi-list svg {
+  margin: 0 5px;
+}
+
+.me-card .lianxi-list a svg path {
+  transition: var(--transition-fast);
+}
+
+.me-card .lianxi-list a:hover svg path {
+  fill: var(--color-accent);
+}
+
+/* ---- 响应式 ---- */
+@media screen and (max-width: 1200px) {
+  .me-card {
+    width: auto;
+    transform: translateY(-20px);
+  }
+  .me-card.scroll {
+    position: relative !important;
+  }
+}
+
+@media screen and (max-width: 950px) {
+  .me-card {
+    min-width: auto;
+    width: auto;
+    transform: translateY(-20px);
+  }
+  .me-card.scroll {
+    position: relative !important;
+  }
+}

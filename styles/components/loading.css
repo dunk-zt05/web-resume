@@ -1,0 +1,60 @@
+/* ============================================
+ * L3 组件层 — 加载动画（蝴蝶）
+ *
+ * 教学点：加载动画是独立组件，不应散落在 base.css 各处。
+ * ============================================ */
+
+.lodding-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: 0;
+  background-color: rgba(0, 0, 0, 0.95);
+  z-index: var(--z-overlay);
+  opacity: 1;
+}
+
+.loadding-div {
+  left: 50%;
+  top: 50%;
+  position: relative;
+  width: 100px;
+  height: 100px;
+  transform: rotateZ(-13deg) translate(-50%, -50%);
+  animation: insect-fly 0.333s infinite alternate cubic-bezier(0.45, -0.43, 0.63, 1.94);
+}
+
+.loadding-div::before,
+.loadding-div::after {
+  content: '';
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  border: 1px solid #00c7ff;
+  transform: rotateX(60deg) rotateY(-60deg);
+  background-color: rgba(81, 0, 255, 0.723);
+  border-radius: 40% 20% 50% 50%;
+  animation: wings 0.333s infinite cubic-bezier(0.6, 0, 0.4, 1) alternate;
+}
+
+.loadding-div::after {
+  transform-origin: right center;
+  left: 0;
+}
+
+.loadding-div::before {
+  right: 0;
+  transform-origin: left center;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes insect-fly {
+  from { margin-top: -0.3em; }
+  to   { margin-top: 0.3em; }
+}
+
+@keyframes wings {
+  from { transform: rotateX(60deg) rotateY(-60deg); }
+  to   { transform: rotateX(60deg) rotateY(60deg); }
+}

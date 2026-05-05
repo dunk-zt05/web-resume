@@ -1,0 +1,58 @@
+/* ============================================
+ * L1 基础层 — CSS Reset
+ *
+ * 教学点：为什么需要 Reset？
+ * 不同浏览器对 HTML 元素有各自默认的样式（margin、padding、font-size 等），
+ * 这会导致同一份代码在不同浏览器中看起来不一样。
+ * Reset 的作用是将所有元素的默认样式"归零"，统一基准。
+ *
+ * 业界常用方案：normalize.css（保留有用默认值）、sanitize.css
+ * 此处使用最小化 reset，只重置最影响布局的属性。
+ * ============================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;  /* 防止 iOS 横屏时字体放大 */
+  scroll-behavior: smooth;         /* 锚点平滑滚动 */
+}
+
+body {
+  min-height: 100vh;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+input, button, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul, ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* 移除 IE/Edge 的清除按钮和密码眼睛 */
+input::-ms-clear,
+input::-ms-reveal {
+  display: none;
+}

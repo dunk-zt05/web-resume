@@ -1,0 +1,33 @@
+/* ============================================
+ * L3 组件层 — 技能进度条
+ *
+ * 教学点：带有动画的进度条组件。
+ * 原项目中进度条宽度由 HTML 内联 JS 设置，现在改为
+ * data-width 属性 + JS 读取，实现关注点分离。
+ * ============================================ */
+
+.skill-bar {
+  padding: 30px 40px;
+}
+
+.skill-bar h6 > span {
+  float: right;
+}
+
+.skill-bar .progress {
+  height: 8px;
+  width: 100%;
+  background-color: transparent;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.progress > span {
+  width: 0%;                        /* 初始为 0，JS 控制动画到目标值 */
+  transition: width 1s ease-in-out;
+  background-color: var(--color-accent);
+  display: inline-block;
+  height: 100%;
+  vertical-align: super;
+  border-radius: var(--radius-md);
+}

@@ -1,0 +1,68 @@
+/* ============================================
+ * L3 组件层 — 导航菜单
+ *
+ * 教学点：导航菜单是一个典型的"可复用组件"
+ * 它在每个页面中都出现，应该有独立的样式文件。
+ * ============================================ */
+
+.header-nav {
+  display: inline-block;
+}
+
+.header-nav > li {
+  padding: 0 var(--space-lg);
+  position: relative;
+  transition: var(--transition-color);
+  box-sizing: border-box;
+}
+
+.header-nav > li:hover {
+  color: var(--color-accent);
+}
+
+/* 激活态的下划线 */
+.header-nav > li.active::after {
+  content: '';
+  display: inline-block;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  border-radius: var(--radius-md);
+  height: 3px;
+  background-color: var(--color-accent);
+  transition: var(--transition-slow);
+}
+
+/* 移动端菜单列表 */
+.menu_list {
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  opacity: 0;
+  background-color: var(--color-bg-card-hover);
+  transform: translateY(10px);
+  transition: 0.1s ease-in-out;
+}
+
+.menu_list.active {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateY(0);
+}
+
+/* ---- 响应式 ---- */
+@media screen and (max-width: 950px) {
+  .min_menu {
+    display: inline-block;
+  }
+
+  .header-right .header-nav > li {
+    display: block;
+  }
+  .header-right .kaig-bottm {
+    display: block;
+  }
+}

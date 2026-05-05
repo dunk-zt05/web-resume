@@ -1,0 +1,94 @@
+/* ============================================
+ * L2 布局层 — 页面主体网格布局
+ *
+ * 教学点：布局与样式的分离
+ * 布局层只关心"元素放在哪里、占据多少空间"，
+ * 不关心颜色、阴影、字体等装饰性样式。
+ * ============================================ */
+
+/* ---- 通用容器 ---- */
+.col {
+  width: 75%;
+  margin: 0 auto;
+}
+
+/* ---- 内容区域：左右两栏布局 ---- */
+.content {
+  position: relative;
+  top: -90px;
+  min-height: 1000px;
+  width: var(--content-width);
+  margin: 0 auto;
+  display: flex;
+}
+
+/* 左栏（侧边卡片容器） */
+.co-left {
+  width: 35%;
+  display: inline-block;
+  height: 50px;
+}
+
+/* 右栏（主要内容区） */
+.co-right {
+  width: 64%;
+  display: inline-block;
+  min-height: 50px;
+}
+
+/* ---- 两栏弹性布局（用于卡片网格）---- */
+.flex-2-col {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.flex-2-col > * {
+  flex: 0 0 48%;
+  margin-bottom: 40px;
+}
+
+/* ---- 三栏弹性布局 ---- */
+.flex-3-col {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.flex-3-col > * {
+  flex: 0 0 32%;
+  margin-bottom: 20px;
+}
+
+/* ---- 响应式 ---- */
+@media screen and (max-width: 1200px) {
+  .content {
+    display: block;
+  }
+  .co-left {
+    display: block;
+    width: auto;
+    height: auto;
+  }
+  .co-right {
+    width: 100%;
+  }
+}
+
+@media screen and (max-width: 950px) {
+  .col > span {
+    visibility: hidden;
+  }
+}
+
+@media screen and (max-width: 550px) {
+  .flex-2-col,
+  .flex-3-col {
+    display: block;
+  }
+  .flex-2-col > *,
+  .flex-3-col > * {
+    flex: auto;
+    min-height: auto;
+  }
+}

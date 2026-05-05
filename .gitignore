@@ -1,0 +1,39 @@
+# ============================================
+# .gitignore — Git 忽略规则
+# 教学点：哪些文件不应该提交到版本库
+# ============================================
+
+# --- 依赖目录（如果有的话）---
+node_modules/
+
+# --- 操作系统生成的文件 ---
+.DS_Store        # macOS
+Thumbs.db        # Windows
+desktop.ini      # Windows
+
+# --- 编辑器/IDE 文件 ---
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# --- 大文件（单文件 > 10MB 不建议提交到 Git）---
+# 原则：大文件应存储在图床、CDN 或 Git LFS 中
+# 此处仅保留占位图
+assets/images/backgrounds/*
+!assets/images/backgrounds/.gitkeep
+assets/media/*.mp3
+assets/media/*.mp4
+
+# --- 临时文件 ---
+*.tmp
+*.log
+
+# --- 环境配置（含密钥）---
+.env
+.env.local
+.env.*.local
+
+# --- 构建产物（如果有构建步骤）---
+dist/
+build/

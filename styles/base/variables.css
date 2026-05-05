@@ -1,0 +1,78 @@
+/* ============================================
+ * L1 基础层 — CSS 自定义属性（Design Tokens / 设计令牌）
+ *
+ * 教学点：什么是 Design Token？
+ * 将颜色、间距、字号、阴影等设计决策抽象为命名变量。
+ * 好处：
+ *   1. 一处定义，全局使用，改一处即可全局生效
+ *   2. 语义化命名，代码可读性远高于写死的色值
+ *   3. 主题切换只需覆盖这些变量的值（见 themes/ 目录）
+ *
+ * 原项目问题：
+ *   变量直接写在 :root 中，且通过 JS 逐条 setProperty 修改。
+ *   新项目改为：:root 定义暗色默认值，.theme-light 覆盖为亮色值。
+ * ============================================ */
+
+:root {
+  /* ---- 背景色 ---- */
+  --color-bg-primary: #02162b;       /* 页面主背景（深蓝黑） */
+  --color-bg-card: #00283a;          /* 卡片背景 */
+  --color-bg-card-hover: rgba(0, 40, 58, 0.8);
+  --color-bg-light: #f4f5f7;         /* 浅色背景（亮色主题用） */
+
+  /* ---- 文字色 ---- */
+  --color-text-primary: #ffffff;      /* 主要文字 */
+  --color-text-secondary: #7b7b7d;   /* 次要文字（灰色） */
+  --color-text-muted: #8892b0;       /* 更淡的文字 */
+
+  /* ---- 品牌色 / 强调色 ---- */
+  --color-accent: #ff8181;           /* 主强调色（粉红） */
+  --color-accent-glow: #00d4ff;      /* 辅助强调色（青蓝） */
+
+  /* ---- 边框与分割线 ---- */
+  --color-border: #00283a;           /* 边框色 */
+  --color-divider: rgba(187, 185, 185, 0.3); /* 虚线分割 */
+
+  /* ---- 阴影 ---- */
+  --shadow-card: 0 2px 4px -2px rgba(0, 0, 0, 0.15);
+  --shadow-nav: 0 2px 4px 0 rgba(0, 0, 0, 0.15);
+
+  /* ---- 间距 ---- */
+  --space-xs: 5px;
+  --space-sm: 10px;
+  --space-md: 20px;
+  --space-lg: 30px;
+  --space-xl: 50px;
+
+  /* ---- 圆角 ---- */
+  --radius-sm: 5px;
+  --radius-md: 10px;
+  --radius-lg: 20px;
+  --radius-round: 50%;
+
+  /* ---- 字体 ---- */
+  --font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-size-sm: 10px;
+  --font-size-base: 13px;
+  --font-size-md: 16px;
+  --font-size-lg: 24px;
+  --font-size-xl: 3.8rem;
+
+  /* ---- 过渡 ---- */
+  --transition-fast: 0.2s ease-in-out;
+  --transition-base: 0.3s ease;
+  --transition-slow: 0.4s ease-in-out;
+  --transition-color: color 0.6s ease-in-out;
+
+  /* ---- 布局 ---- */
+  --header-height: 70px;
+  --content-width: 70%;
+  --nav-width: 95%;
+
+  /* ---- z-index 层级 ---- */
+  --z-canvas: 1;
+  --z-content: 1;
+  --z-header: 2;
+  --z-overlay: 9;
+}

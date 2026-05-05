@@ -1,0 +1,63 @@
+/* ============================================
+ * L4 页面层 — 简历/技能页
+ *
+ * 包含：技能进度条列表、标签云、时间线
+ * ============================================ */
+
+/* ---- 技能列表（双栏） ---- */
+.skills-grid {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.skills-grid .skill-bar {
+  flex: 0 0 48%;
+  position: relative;
+  min-height: 250px;
+  margin-bottom: 40px;
+}
+
+/* ---- 标签云（其他技能）---- */
+.tag-cloud {
+  padding: 30px 50px;
+  box-sizing: border-box;
+}
+
+.tag-cloud ul {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.tag-cloud li {
+  flex: 0 0 33%;
+  text-align: left;
+  height: 30px;
+  line-height: 30px;
+  position: relative;
+}
+
+.tag-cloud li::after {
+  position: absolute;
+  content: '';
+  left: -15px;
+  top: 9px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  border: 3px solid var(--color-accent);
+}
+
+/* ---- 响应式 ---- */
+@media screen and (max-width: 550px) {
+  .skills-grid {
+    display: block;
+  }
+  .tag-cloud ul {
+    display: block;
+  }
+  .tag-cloud li {
+    width: 100%;
+  }
+}
